@@ -4,6 +4,8 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
+#ifndef PXR_BASE_VT_DEBUG_CODES_H
+#define PXR_BASE_VT_DEBUG_CODES_H
 
 #include "pxr/pxrns.h"
 #include "Tf/debug.h"
@@ -15,3 +17,5 @@ TF_DEBUG_CODES(
 );
 
 PXR_NAMESPACE_CLOSE_SCOPE
+
+#endif // PXR_BASE_VT_DEBUG_CODES_H
