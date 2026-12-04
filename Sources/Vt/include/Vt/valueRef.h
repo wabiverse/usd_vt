@@ -324,7 +324,9 @@ protected:
             TfPyLock lock;
             return pxr_boost::python::api::object(GetObj(storage));
 #else
-            return {};
+            // a pointer comes back by value
+            auto &&obj = GetObj(storage);
+            return Tf_PyObjWrapperFromHeldObject(typeid(obj), &obj);
 #endif
         }
 

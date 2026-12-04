@@ -430,7 +430,8 @@ class VtValue
             TfPyLock lock;
             return pxr_boost::python::api::object(p);
 #else
-            return {};
+            ProxiedType const &p = VtGetProxiedObject(obj);
+            return Tf_PyObjWrapperFromHeldObject(typeid(ProxiedType), &p);
 #endif //PXR_PYTHON_SUPPORT_ENABLED
         }
         static VtValueRef GetValueRef(T const &obj);
@@ -491,7 +492,8 @@ class VtValue
             TfPyLock lock;
             return pxr_boost::python::api::object(*val);
 #else
-            return {};
+            VtValue const *val = VtGetErasedProxiedVtValue(obj);
+            return Tf_PyObjWrapperFromHeldObject(typeid(VtValue), val);
 #endif //PXR_PYTHON_SUPPORT_ENABLED
         }
         static VtValueRef GetValueRef(ErasedProxy const &obj);
